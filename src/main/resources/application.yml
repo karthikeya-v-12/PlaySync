@@ -1,0 +1,44 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: playsync
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/playsync}
+    username: ${DB_USER:playsync}
+    password: ${DB_PASSWORD:playsync}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+playsync:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}
+    issuer: playsync-api
+  booking:
+    default-hold-minutes: 5
+    waitlist-offer-minutes: 10
+  scheduler:
+    expiry-interval-ms: 15000
+    waitlist-interval-ms: 10000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
